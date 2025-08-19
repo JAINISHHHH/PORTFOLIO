@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>JAINISH - PORTFOLIO </title>
+  <meta name="description" content="Portfolio of a 3D Creative Developer & XR Architect: WebXR, Three.js, AR/VR, interactive neural nets, holographic UI, metaverse galleries."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;          /* deep space */
+      --bg2:#0a0f1a;         /* panel */
+      --fg:#e6ebff;          /* text */
+      --muted:#a9b4d0;       /* secondary */
+      --primary:#7aa2ff;     /* electric blue */
+      --primary-2:#21e6b6;   /* mint */
+      --accent:#b388ff;      /* violet */
+      --card: rgba(255,255,255,.06);
+      --glass: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 20px;
+      --radius-lg: 28px;
+      --grid-w: 1200px;
+    }
+    *,*:before,*:after{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth;background:radial-gradient(1200px 800px at 80% -10%, #10214a 0%, rgba(16,33,74,0) 60%),
+                                   radial-gradient(900px 600px at -10% 20%, #132337 0%, rgba(19,35,55,0) 50%),
+                                   var(--bg);
+                 color:var(--fg); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:16px}
+    .container{width:min(100%, var(--grid-w)); margin-inline:auto; padding:0 20px}
+
+    /* ====== NAV ====== */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(12px); background:linear-gradient(180deg, rgba(12,16,32,.8), rgba(12,16,32,.4)); border-bottom:1px solid var(--border)}
+    .nav .wrap{display:flex; align-items:center; gap:18px; height:70px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); font-size:14px; color:var(--muted)}
+    .dot{width:8px; height:8px; border-radius:50%; background:conic-gradient(from 0deg, var(--primary), var(--accent), var(--primary-2), var(--primary)); box-shadow:0 0 12px var(--primary)}
+    .spacer{flex:1}
+    .nav a.link{padding:10px 14px; border-radius:999px; color:var(--muted); font-weight:600}
+    .nav a.link:hover{background:var(--card); color:var(--fg)}
+    .cta{padding:10px 16px; border-radius:999px; border:1px solid var(--border); background:linear-gradient(90deg, rgba(122,162,255,.18), rgba(33,230,182,.18)); font-weight:700}
+
+    /* ====== HERO ====== */
+    .hero{position:relative; overflow:hidden}
+    .hero .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; padding:64px 0}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--border); border-radius:999px; color:var(--muted); background:var(--glass)}
+    h1{font-family:"Space Grotesk", Inter, system-ui; font-size:clamp(36px, 4.6vw, 64px); line-height:1.05; margin:16px 0}
+    .lead{font-size:clamp(16px, 1.5vw, 20px); color:var(--muted); max-width:60ch}
+    .actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:24px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:14px; border:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); font-weight:700}
+    .btn.primary{background:linear-gradient(90deg, rgba(122,162,255,.35), rgba(179,136,255,.35)); border-color:transparent}
+    .btn:hover{transform:translateY(-1px)}
+    .hero-card{position:relative; padding:18px; border:1px solid var(--border); border-radius:var(--radius-lg); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); box-shadow:var(--shadow)}
+    .hero-card .chip{position:absolute; top:14px; right:14px; padding:8px 10px; border-radius:999px; border:1px solid var(--border); font-size:12px; color:var(--muted); background:rgba(0,0,0,.25)}
+
+    /* ====== SECTIONS ====== */
+    section{padding:70px 0}
+    .section-title{font-family:"Space Grotesk"; font-size:clamp(28px, 3.4vw, 46px); margin:0 0 12px}
+    .section-lead{color:var(--muted); margin:0 0 28px}
+
+    /* ====== CARDS GRID ====== */
+    .grid-cards{display:grid; gap:22px; grid-template-columns:repeat(12, 1fr)}
+    .card{grid-column: span 12; padding:20px; border:1px solid var(--border); border-radius:18px; background:var(--card); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px}
+    .card .meta{display:flex; align-items:center; gap:10px; color:var(--muted)}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{padding:6px 10px; border-radius:999px; border:1px solid var(--border); font-size:12px; color:var(--muted); background:rgba(0,0,0,.25)}
+    .card .row{display:flex; gap:18px; flex-wrap:wrap; align-items:center}
+    .card .actions{margin-top:auto}
+    @media (min-width:700px){
+      .card.sm{grid-column:span 6}
+      .card.md{grid-column:span 6}
+      .card.lg{grid-column:span 12}
+    }
+
+    /* ====== SERVICES STRIP ====== */
+    .services{display:grid; gap:16px; grid-template-columns:repeat(12,1fr)}
+    .service{grid-column:span 12; padding:18px; border-radius:16px; border:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02))}
+    @media(min-width:700px){ .service{grid-column:span 4} }
+
+    /* ====== CONTACT ====== */
+    .contact{display:grid; gap:24px; grid-template-columns:repeat(12,1fr)}
+    .panel{grid-column:span 12; padding:24px; border-radius:18px; border:1px solid var(--border); background:var(--card)}
+    @media(min-width:800px){ .panel{grid-column:span 6} }
+
+    /* ====== FOOTER ====== */
+    footer{padding:28px 0; border-top:1px solid var(--border); color:var(--muted)}
+
+    /* ====== MICRO FX ====== */
+    .glow{
+      position:absolute; inset:-10% -10% auto auto; width:300px; height:300px; filter:blur(60px);
+      background:radial-gradient(circle at 30% 30%, rgba(122,162,255,.45), rgba(179,136,255,.15) 40%, rgba(33,230,182,.12) 60%, transparent 70%);
+      pointer-events:none;
+    }
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  </style>
+</head>
+<body>
+  <!-- ====== NAV ====== -->
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>PATEL JAINISH</span>
+        <!-- <span class="badge"><span class="dot" style="width:6px;height:6px"></span> @ptl._.jainish</span> -->
+      </div>
+      <div class="spacer"></div>
+      <a class="link" href="#home">Home</a>
+      <a class="link" href="#portfolio">Portfolio</a>
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#contact">Contact</a>
+      <a class="cta" href="#portfolio">Explore</a>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header id="home" class="hero">
+    <div class="glow"></div>
+    <div class="container grid">
+      <div>
+        <span class="eyebrow">Enthusiast Developer </span>
+        <h1>Immersive web experiences that captivate and inspire.</h1>
+        <p class="lead">Pushing the boundaries with WebGL/Three.js, WebXR (AR/VR), real‑time physics, and interactive AI visualizations. Crafted for performance and delight.</p>
+        <div class="actions">
+          <a class="btn primary" href="#portfolio">View Portfolio</a>
+          <a class="btn" href="#contact">Let’s Build</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card float">
+          <span class="chip">Live Demo</span>
+          <img alt="Profile / 3D cover" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="row" style="margin-top:5px">
+            <div class="tags">
+              <span class="tag">Three.js</span>
+              <span class="tag">WebGL</span>
+              <span class="tag">React</span>
+              <span class="tag">WebXR</span>
+            </div>
+            <div class="spacer"></div>
+            <a class="btn" href="#portfolio">Launch Experience</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== PORTFOLIO ====== -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">3D Portfolio</h2>
+      <p class="section-lead">Immersive digital experiences that blur the line between reality and imagination.</p>
+
+      <div class="grid-cards">
+        <!-- Neural Network Visualizer -->
+        <article class="card md">
+          <div class="row">
+            <img alt="Neural network visualizer" style="width:220px; aspect-ratio:1/1; object-fit:cover" src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=1200&auto=format&fit=crop"/>
+            <div style="min-width:260px">
+              <div class="meta">Live • Interactive</div>
+              <h3 style="margin:6px 0 8px">Neural Network Visualizer</h3>
+              <p class="muted">Interactive 3D neural network with real‑time data‑flow visualization and camera morphing.</p>
+              <div class="tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">WebGL</span>
+                <span class="tag">React</span>
+              </div>
+              <div class="actions"><a class="btn" href="#">Launch Experience</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Holographic Interface -->
+        <article class="card md">
+          <div class="row">
+            <img alt="Holographic interface" style="width:220px; aspect-ratio:1/1; object-fit:cover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"/>
+            <div style="min-width:260px">
+              <div class="meta">In Progress • AR‑ready</div>
+              <h3 style="margin:6px 0 8px">Holographic Interface</h3>
+              <p class="muted">AR holographic UI with gesture controls and voice commands using WebXR & hand‑tracking.</p>
+              <div class="tags">
+                <span class="tag">WebXR</span>
+                <span class="tag">A‑Frame</span>
+                <span class="tag">Hand Tracking</span>
+              </div>
+              <div class="actions"><a class="btn" href="#">Launch Experience</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Metaverse Gallery -->
+        <article class="card lg">
+          <div class="row">
+            <img alt="Metaverse gallery" style="width:320px; aspect-ratio:16/10; object-fit:cover" src="https://images.unsplash.com/photo-1487088678257-3a541e6e3922?q=80&w=1600&auto=format&fit=crop"/>
+            <div style="min-width:260px">
+              <div class="meta">Completed • VR</div>
+              <h3 style="margin:6px 0 8px">Metaverse Gallery</h3>
+              <p class="muted">Immersive 3D art gallery rendered for the web. Multi‑room layout, portals, and dynamic lighting.</p>
+              <div class="tags">
+                <span class="tag">Unity WebGL</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Post‑FX</span>
+              </div>
+              <div class="actions"><a class="btn" href="#">Launch Experience</a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">3D Services</h2>
+      <p class="section-lead">Cutting‑edge solutions for the next generation of web experiences.</p>
+
+      <div class="services">
+        <div class="service"><h4>WebXR Experiences</h4><p class="muted">Immersive AR/VR web applications with spatial computing & hand tracking.</p></div>
+        <div class="service"><h4>AI‑Powered 3D</h4><p class="muted">Machine‑learning integrated 3D environments with procedural generation.</p></div>
+        <div class="service"><h4>Real‑time Physics</h4><p class="muted">Fluid dynamics, soft bodies, particles, and GPU compute effects.</p></div>
+        <div class="service"><h4>Metaverse Platforms</h4><p class="muted">Multi‑user virtual worlds, avatars, and NFT gallery integrations.</p></div>
+        <div class="service"><h4>Neural Networks</h4><p class="muted">Interactive AI visualizations with real‑time demos.</p></div>
+        <div class="service"><h4>Holographic UI</h4><p class="muted">Spatial interfaces with gesture and voice command integration.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let’s Build the Future</h2>
+      <p class="section-lead">Ready to create something extraordinary? Tell me about your project.</p>
+
+      <div class="contact">
+        <div class="panel">
+          <h3>Contact</h3>
+          <div style="display:flex; gap:12px; align-items:center; margin:10px 0"><strong>Email</strong><span class="badge">jainishp222@gmail.com</span></div>
+          <div style="display:flex; gap:12px; align-items:center; margin:10px 0"><strong>Phone</strong><span class="badge">+91 9328681889</span></div>
+          <div style="display:flex; gap:12px; align-items:center; margin:10px 0"><strong>Location</strong><span class="badge">INDIA <BR> VALSAD-GUJARAT</span></div>
+          <a class="btn" href="#home">Enter the Matrix</a>
+        </div>
+        <div class="panel">
+          <h3>Quick Message</h3>
+          <form onsubmit="event.preventDefault(); alert('Thanks! I\'ll get back to you.'); this.reset();">
+            <div style="display:grid; gap:12px; grid-template-columns:repeat(12,1fr)">
+              <input class="input" style="grid-column:span 6" placeholder="Your name" required/>
+              <input class="input" style="grid-column:span 6" placeholder="Email" type="email" required/>
+              <textarea class="input" style="grid-column:span 12; min-height:120px" placeholder="Tell me about your idea" required></textarea>
+              <button class="btn primary" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <div>© 2025 PATEL JAINISH Portfolio — Crafting the future of web experiences.</div>
+      <div style="display:flex; gap:10px">
+        <a class="badge" href="#">Twitter</a>
+        <a class="badge" href="https://github.com/JAINISHHHH">GitHub</a>
+        <a class="badge" href="https://www.linkedin.com/in/jainishhhpatel-2027cs/">LinkedIn</a>
+        <a class="badge" href="https://www.instagram.com/ptl._.jainish/">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    /* simple inputs */
+    .input{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--fg)}
+    .input::placeholder{color:#93a0bd}
+    .muted{color:var(--muted)}
+  </style>
+
+  <script>
+    // Tiny interaction: highlight nav link on scroll
+    const sections=[...document.querySelectorAll('section, header')];
+    const links=[...document.querySelectorAll('.nav a.link')];
+    const map=new Map(sections.map(s=>[s.id||'home', s]));
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          links.forEach(l=>l.classList.remove('active'));
+          const id=e.target.id||'home';
+          const el=[...links].find(l=>l.getAttribute('href')==='#'+id);
+          el && el.classList.add('active');
+        }
+      })
+    },{threshold:.6});
+    sections.forEach(s=>obs.observe(s));
+
+    // Optional: Smooth scroll on nav click for older browsers
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{
+      const id=a.getAttribute('href').slice(1);
+      const target=document.getElementById(id);
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }));
+  </script>
+
+  <!--
+    NOTES
+    - Replace placeholder images with your own.
+    - Hook "Launch Experience" buttons to your Three.js / WebXR apps.
+    - If you want a React/Tailwind version, ask and I’ll convert this to a componentized setup.
+  -->
+</body>
+</html>
